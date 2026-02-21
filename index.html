@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ayesha 💖</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- SDK scripts (kept as original) -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    /* all original styles preserved – including particles, glass, timeline, envelope, etc */
+    :root {
+      --blush-pink: #FFE4EC;
+      --rose-gold: #B76E79;
+      --lavender: #E6E6FA;
+      --cream: #FFF8F0;
+      --deep-rose: #C48B9F;
+      --soft-gold: #D4AF37;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, var(--blush-pink) 0%, var(--cream) 50%, var(--lavender) 100%);
+      overflow-x: hidden;
+    }
+    .cursive-font { font-family: 'Great Vibes', cursive; }
+    .elegant-font { font-family: 'Cormorant Garamond', serif; }
+
+    /* Particles */
+    .particles-container {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, rgba(183, 110, 121, 0.4) 100%);
+      border-radius: 50%;
+      animation: float-particle 15s infinite ease-in-out;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+    @keyframes float-particle {
+      0%,100%{ transform:translateY(0) translateX(0) scale(1); opacity:0.3; }
+      25%{ transform:translateY(-100px) translateX(50px) scale(1.2); opacity:0.8; }
+      50%{ transform:translateY(-200px) translateX(-30px) scale(0.8); opacity:0.5; }
+      75%{ transform:translateY(-100px) translateX(-50px) scale(1.1); opacity:0.7; }
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(183,110,121,0.2);
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .glass-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(183,110,121,0.3);
+      border-color: rgba(212,175,55,0.5);
+    }
+    @media (hover:none) {
+      .glass-card:active {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(183,110,121,0.3);
+      }
+    }
+    .glow-button {
+      background: linear-gradient(135deg, var(--rose-gold) 0%, var(--deep-rose) 100%);
+      color: white; padding: 16px 40px; border-radius: 50px; font-size:1.1rem; font-weight:500;
+      border: none; cursor: pointer; position: relative; overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 30px rgba(183,110,121,0.4), 0 0 60px rgba(212,175,55,0.2);
+    }
+    .glow-button::before {
+      content: ''; position: absolute; top:0; left:-100%; width:100%; height:100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+    .glow-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px rgba(183,110,121,0.6), 0 0 80px rgba(212,175,55,0.4);
+    }
+
+    /* typing text */
+    .typing-text {
+      overflow: hidden; white-space: nowrap; border-right: 2px solid var(--rose-gold);
+      animation: typing 4s steps(50) 1s forwards, blink 0.7s step-end infinite;
+      width: 0; display: inline-block;
+    }
+    @keyframes typing { from { width:0; } to { width:100%; } }
+    @keyframes blink { 50% { border-color:transparent; } }
+
+    /* sections */
+    .section { opacity:0; transform:translateY(50px); transition:all 1s cubic-bezier(0.4,0,0.2,1); }
+    .section.visible { opacity:1; transform:translateY(0); }
+    .timeline-item { opacity:0; transform:translateX(-30px); transition:all 0.8s cubic-bezier(0.4,0,0.2,1); }
+    .timeline-item.visible { opacity:1; transform:translateX(0); }
+
+    .floating-heart {
+      position: absolute; font-size:1.5rem; animation: float-heart 4s ease-in-out infinite; opacity:0.6;
+    }
+    @keyframes float-heart {
+      0%,100%{ transform:translateY(0) rotate(-5deg); }
+      50%{ transform:translateY(-20px) rotate(5deg); }
+    }
+    .no-button { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); position:relative; }
+    .nice-try-message { opacity:0; transform:translateY(10px); transition:all 0.6s cubic-bezier(0.4,0,0.2,1); }
+    .nice-try-message.visible { opacity:1; transform:translateY(0); }
+
+    .confetti-piece {
+      position: fixed; width:10px; height:10px; animation: confetti-fall 4s ease-out forwards; z-index:1000;
+    }
+    @keyframes confetti-fall {
+      0% { transform:translateY(-100px) rotate(0deg); opacity:1; }
+      100% { transform:translateY(100%) rotate(720deg); opacity:0; }
+    }
+
+    .envelope {
+      width:120px; height:80px; background:linear-gradient(180deg, var(--rose-gold) 0%, var(--deep-rose) 100%);
+      position: relative; border-radius:5px; cursor:pointer; transition:all 0.5s ease;
+      box-shadow: 0 10px 40px rgba(183,110,121,0.4);
+    }
+    .envelope::before {
+      content:''; position:absolute; top:0; left:0; width:0; height:0;
+      border-left:60px solid transparent; border-right:60px solid transparent; border-top:50px solid var(--soft-gold);
+      transition:all 0.5s ease; transform-origin:top;
+    }
+    .envelope.opened::before { transform:rotateX(180deg); border-top-color:var(--lavender); }
+    .envelope:hover { transform:scale(1.1); box-shadow:0 15px 50px rgba(212,175,55,0.5); }
+
+    .spotlight { background: radial-gradient(ellipse at center, rgba(255,248,240,0.3) 0%, transparent 70%); }
+
+    .popup-overlay {
+      position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8);
+      display:flex; align-items:center; justify-content:center; z-index:1001; opacity:0; visibility:hidden;
+      transition:all 0.5s ease;
+    }
+    .popup-overlay.active { opacity:1; visibility:visible; }
+    .popup-content {
+      background: linear-gradient(135deg, var(--cream), var(--blush-pink));
+      padding:40px; border-radius:30px; max-width:90%; max-height:90%; text-align:center;
+      transform:scale(0.8); transition:all 0.5s cubic-bezier(0.4,0,0.2,1); border:2px solid var(--rose-gold);
+      box-shadow:0 30px 80px rgba(183,110,121,0.5);
+    }
+    .popup-overlay.active .popup-content { transform:scale(1); }
+
+    .hidden-section { display: none; }
+    .hidden-section.active { display: block; }
+    .letter-content { max-height:0; overflow:hidden; transition:max-height 0.8s ease-out; }
+    .letter-content.revealed { max-height:500px; }
+
+    @media (max-width:768px) {
+      .typing-text { white-space:normal; border-right:none; animation:fade-in 2s ease forwards; width:auto; }
+      @keyframes fade-in { from{ opacity:0; } to{ opacity:1; } }
+    }
+
+    /* ----- LOGIN PAGE STYLES (no hint, clean) ----- */
+    .login-wrapper {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .login-card {
+      background: rgba(255, 248, 240, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 40px;
+      padding: 2.5rem 2rem;
+      max-width: 420px;
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 25px 60px rgba(183, 110, 121, 0.3);
+    }
+    .login-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--rose-gold);
+      text-shadow: 0 0 20px rgba(212,175,55,0.3);
+    }
+    .login-input {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.5);
+      border: 2px solid rgba(183,110,121,0.3);
+      border-radius: 60px;
+      font-size: 1.1rem;
+      outline: none;
+      transition: all 0.3s;
+      color: #2d1f3d;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .login-input:focus {
+      border-color: var(--rose-gold);
+      box-shadow: 0 0 0 4px rgba(183,110,121,0.2);
+      background: rgba(255,255,240,0.8);
+    }
+    .error-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    /* hide main content until login success */
+    #protectedMainContent {
+      display: none;
+    }
+    body.logged-in #loginPage {
+      display: none;
+    }
+    body.logged-in #protectedMainContent {
+      display: block;
+    }
+  </style>
+</head>
+<body class="h-full">
+  <!-- particles (visible on both login and main) -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- LOGIN PAGE (no hint, just elegant) -->
+  <div id="loginPage" class="login-wrapper">
+    <div class="login-card text-center">
+      <h1 class="login-title mb-4">🔐 private</h1>
+      <p class="elegant-font text-lg text-rose-700 mb-6">enter the password</p>
+      <div class="mb-5">
+        <input type="password" id="passwordInput" class="login-input" placeholder="••••••••" autofocus>
+      </div>
+      <button id="loginBtn" class="glow-button w-full py-3 text-lg">✨ unlock ✨</button>
+      <p id="loginError" class="text-rose-600 mt-4 text-sm opacity-0 transition">...</p>
+      <!-- NO HINT TEXT ANYWHERE -->
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE (exactly original, but wrapped in a container with id) -->
+  <div id="protectedMainContent">
+    <!-- Main Container (original) -->
+    <div class="relative z-10 min-h-full">
+      <!-- SECTION 1: Cinematic Opening -->
+      <section id="section1" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative">
+        <div class="text-center max-w-4xl mx-auto">
+          <h1 id="main-title" class="cursive-font text-5xl md:text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 mb-6 animate-pulse" style="text-shadow: 0 0 40px rgba(183, 110, 121, 0.5);">Happy Birthday, My Beautiful Ayesha 💖</h1>
+          <div class="elegant-font text-xl md:text-2xl text-gray-700 mb-12 h-8 flex justify-center"><span id="subtitle" class="typing-text">The universe smiled the day you were born.</span></div>
+          <button id="beginBtn" class="glow-button"> ✨ Tap to Begin ✨ </button>
+        </div>
+        <!-- Floating decorations -->
+        <div class="absolute top-20 left-10 floating-heart">💕</div>
+        <div class="absolute top-40 right-16 floating-heart" style="animation-delay: 1s;">🌸</div>
+        <div class="absolute bottom-32 left-20 floating-heart" style="animation-delay: 2s;">✨</div>
+        <div class="absolute bottom-20 right-10 floating-heart" style="animation-delay: 0.5s;">💫</div>
+      </section>
+
+      <!-- Hidden Sections (revealed after clicking begin) -->
+      <div id="hiddenContent" class="hidden-section">
+        <!-- SECTION 2: Why You Are Different -->
+        <section id="section2" class="section min-h-screen flex flex-col items-center justify-center px-4 py-16">
+          <h2 class="cursive-font text-4xl md:text-6xl text-rose-400 mb-12 text-center">Why You're Different ✨</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto w-full">
+            <div class="glass-card p-8 text-center"><div class="text-4xl mb-4">😊</div><h3 class="cursive-font text-2xl md:text-3xl text-rose-400 mb-3">Your Smile</h3><p class="elegant-font text-gray-600 text-lg italic">"It fixes days I never talk about."</p></div>
+            <div class="glass-card p-8 text-center"><div class="text-4xl mb-4">🎵</div><h3 class="cursive-font text-2xl md:text-3xl text-rose-400 mb-3">Your Voice</h3><p class="elegant-font text-gray-600 text-lg italic">"Even silence feels warm with it."</p></div>
+            <div class="glass-card p-8 text-center"><div class="text-4xl mb-4">💗</div><h3 class="cursive-font text-2xl md:text-3xl text-rose-400 mb-3">Your Heart</h3><p class="elegant-font text-gray-600 text-lg italic">"Soft but stronger than you think."</p></div>
+            <div class="glass-card p-8 text-center"><div class="text-4xl mb-4">🌪️</div><h3 class="cursive-font text-2xl md:text-3xl text-rose-400 mb-3">Your Chaos</h3><p class="elegant-font text-gray-600 text-lg italic">"My favorite kind of madness."</p></div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Love Timeline -->
+        <section id="section3" class="section min-h-screen flex flex-col items-center justify-center px-4 py-16">
+          <h2 class="cursive-font text-4xl md:text-6xl text-rose-400 mb-16 text-center">Our Journey 💕</h2>
+          <div class="relative max-w-lg mx-auto">
+            <div class="absolute left-4 md:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-rose-300 via-pink-400 to-amber-300"></div>
+            <div class="space-y-12">
+              <div class="timeline-item flex items-start gap-6 pl-12 md:pl-16 relative"><div class="absolute left-2 md:left-4 w-4 h-4 bg-rose-400 rounded-full border-4 border-white shadow-lg"></div><div class="glass-card p-6 flex-1"><h3 class="cursive-font text-xl md:text-2xl text-rose-400 mb-2">The First Hello</h3><p class="elegant-font text-gray-600 italic">When everything changed forever 💫</p></div></div>
+              <div class="timeline-item flex items-start gap-6 pl-12 md:pl-16 relative" style="transition-delay: 0.2s;"><div class="absolute left-2 md:left-4 w-4 h-4 bg-pink-400 rounded-full border-4 border-white shadow-lg"></div><div class="glass-card p-6 flex-1"><h3 class="cursive-font text-xl md:text-2xl text-rose-400 mb-2">The Late Night Talks</h3><p class="elegant-font text-gray-600 italic">Where secrets became our language 🌙</p></div></div>
+              <div class="timeline-item flex items-start gap-6 pl-12 md:pl-16 relative" style="transition-delay: 0.4s;"><div class="absolute left-2 md:left-4 w-4 h-4 bg-amber-400 rounded-full border-4 border-white shadow-lg"></div><div class="glass-card p-6 flex-1"><h3 class="cursive-font text-xl md:text-2xl text-rose-400 mb-2">The Realization</h3><p class="elegant-font text-gray-600 italic">When I knew it was you 💝</p></div></div>
+              <div class="timeline-item flex items-start gap-6 pl-12 md:pl-16 relative" style="transition-delay: 0.6s;"><div class="absolute left-2 md:left-4 w-4 h-4 bg-gradient-to-r from-rose-400 to-amber-400 rounded-full border-4 border-white shadow-lg animate-pulse"></div><div class="glass-card p-6 flex-1 border-2 border-rose-300"><h3 class="cursive-font text-xl md:text-2xl text-rose-400 mb-2">Today – Still Choosing You</h3><p class="elegant-font text-gray-600 italic">And I'll choose you tomorrow too 💖</p></div></div>
+            </div>
+          </div>
+          <div class="absolute left-1/4 top-1/3 floating-heart text-2xl" style="animation-delay: 0.3s;">💕</div>
+          <div class="absolute right-1/4 top-1/2 floating-heart text-2xl" style="animation-delay: 1.2s;">💗</div>
+        </section>
+
+        <!-- SECTION 4: Forever Question -->
+        <section id="section4" class="section min-h-screen flex flex-col items-center justify-center px-4 py-16 relative spotlight" style="background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="cursive-font text-4xl md:text-6xl text-rose-300 mb-12" style="text-shadow: 0 0 30px rgba(244, 114, 182, 0.5);">Ayesha… will you stay with me forever? ❤️</h2>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center relative min-h-32 w-full px-2" id="buttonContainer">
+              <button id="yesBtn" class="glow-button text-lg md:text-xl px-10 md:px-12 py-4 flex-shrink-0"> Yes, Always 💍 </button>
+              <button id="noBtn" class="no-button bg-gray-600 hover:bg-gray-500 text-white px-6 md:px-8 py-4 rounded-full transition-all duration-300 text-lg flex-shrink-0"> No 😅 </button>
+            </div>
+            <div id="niceTryMessage" class="nice-try-message mt-8"><p class="elegant-font text-xl md:text-2xl text-rose-300 italic" style="text-shadow: 0 0 15px rgba(244, 114, 182, 0.3);">Nice try. But you belong with me 😌</p></div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Secret Envelope -->
+        <section id="section5" class="section min-h-screen flex flex-col items-center justify-center px-4 py-16">
+          <h2 class="cursive-font text-3xl md:text-5xl text-rose-400 mb-8 text-center">A Secret For You 💌</h2>
+          <p class="elegant-font text-xl text-gray-600 mb-12 text-center italic">Open if you love surprises</p>
+          <div id="envelope" class="envelope mb-8"><div class="absolute inset-0 flex items-center justify-center text-white text-2xl mt-4">💝</div></div>
+          <div id="letterContent" class="letter-content glass-card p-8 max-w-lg mx-auto text-center">
+            <p class="elegant-font text-lg md:text-xl text-gray-700 leading-relaxed"><span class="cursive-font text-3xl text-rose-400 block mb-4">Dear Ayesha,</span> You are not just loved.<br> You are <span class="text-rose-500 font-semibold">deeply</span>, <span class="text-pink-500 font-semibold">intentionally</span>, <span class="text-amber-500 font-semibold">endlessly</span> chosen.<br><br> On your birthday, I promise to make you feel special not just today,<br> but <span class="italic">every single day</span>.<br><br><span class="text-rose-400">Thank you for existing.</span> <span class="block mt-4 text-2xl">💖</span></p>
+          </div>
+        </section>
+
+        <!-- SECTION 6: The Way I See You -->
+        <section id="section6" class="section min-h-screen flex flex-col items-center justify-center px-4 py-16">
+          <div class="max-w-3xl mx-auto text-center">
+            <h2 class="cursive-font text-4xl md:text-6xl text-rose-400 mb-12">The Way I See You 👀</h2>
+            <div class="glass-card p-8 md:p-12 mb-8">
+              <p class="elegant-font text-xl md:text-2xl text-gray-700 leading-relaxed mb-8" style="line-height: 1.9;">You think you're just a normal girl.<br> But to me…<br><span class="text-rose-400 cursive-font text-2xl md:text-3xl">you are comfort,</span><br><span class="text-rose-400 cursive-font text-2xl md:text-3xl">you are peace,</span><br><span class="text-rose-400 cursive-font text-2xl md:text-3xl">you are the reason random days feel special.</span></p>
+              <div class="flex justify-center mb-8"><div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-rose-400 to-transparent" style="box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);"></div></div>
+              <p class="elegant-font text-lg md:text-xl text-gray-600 leading-relaxed italic">I don't just like you.<br> I admire you.<br> And today,<br> I celebrate you.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- finalSection -->
+        <section id="finalSection" class="section min-h-screen flex flex-col items-center justify-center px-4 py-16 relative" style="background: linear-gradient(180deg, #2d1f3d 0%, #1a1525 50%, #0d0a12 100%);">
+          <div class="text-center max-w-3xl mx-auto relative z-10">
+            <h2 id="final-message" class="cursive-font text-4xl md:text-6xl lg:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-pink-300 to-amber-200 mb-8 leading-tight" style="text-shadow: 0 0 60px rgba(244, 114, 182, 0.4);">The world celebrates your birthday.<br> But I celebrate <span class="italic">you</span>.</h2>
+            <p class="elegant-font text-xl md:text-2xl text-rose-200 opacity-80 mb-12">Today and every day after 💫</p>
+            <div class="mt-16"><p class="text-rose-300 text-sm tracking-widest uppercase">Made with endless love</p><p class="text-3xl mt-2">❤️</p></div>
+          </div>
+          <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="floating-heart absolute top-1/4 left-1/4 text-3xl" style="animation-delay:0s;">✨</div>
+            <div class="floating-heart absolute top-1/3 right-1/4 text-2xl" style="animation-delay:0.5s;">💕</div>
+            <div class="floating-heart absolute bottom-1/3 left-1/3 text-2xl" style="animation-delay:1s;">🌸</div>
+            <div class="floating-heart absolute bottom-1/4 right-1/3 text-3xl" style="animation-delay:1.5s;">💫</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Yes Button Popup (original) -->
+    <div id="yesPopup" class="popup-overlay">
+      <div class="popup-content">
+        <h3 class="cursive-font text-4xl md:text-5xl text-rose-400 mb-6">I knew it. 💖</h3>
+        <p class="elegant-font text-xl md:text-2xl text-gray-700 leading-relaxed mb-8">You are my today, tomorrow,<br> and every birthday after this.<br><br><span class="text-rose-500 font-semibold">Happy Birthday, My Love</span></p>
+        <div class="text-5xl mb-6">💕🎂💕</div>
+        <button id="closePopup" class="glow-button"> Continue Celebrating ✨ </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- LOGIN FUNCTIONALITY (no hint) ---
+    const correctPassword = "onlyforayesha";
+    const loginPage = document.getElementById('loginPage');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginError = document.getElementById('loginError');
+
+    function unlockMainContent() {
+      document.body.classList.add('logged-in');
+      // mini confetti celebration for login
+      for (let i=0;i<15;i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random()*100+'%';
+        c.style.backgroundColor = ['#FFE4EC','#B76E79','#D4AF37'][Math.floor(Math.random()*3)];
+        c.style.animationDelay = Math.random()+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+      }
+    }
+
+    function attemptLogin() {
+      const pwd = passwordInput.value.trim();
+      if (pwd === correctPassword) {
+        loginError.style.opacity = '0';
+        unlockMainContent();
+      } else {
+        loginError.style.opacity = '1';
+        loginError.textContent = '❌ incorrect password';
+        loginPage.querySelector('.login-card').classList.add('error-shake');
+        setTimeout(() => loginPage.querySelector('.login-card').classList.remove('error-shake'), 500);
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    loginBtn.addEventListener('click', attemptLogin);
+    passwordInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') attemptLogin(); });
+
+    // --- ALL ORIGINAL JAVASCRIPT (preserved) ---
+    const defaultConfig = {
+      main_title: "Happy Birthday, My Beautiful Ayesha 💖",
+      subtitle: "The universe smiled the day you were born.",
+      final_message: "The world celebrates your birthday. But I celebrate you.",
+      primary_color: "#B76E79",
+      secondary_color: "#FFE4EC",
+      accent_color: "#D4AF37",
+      text_color: "#4B5563",
+      background_color: "#FFF8F0",
+      font_family: "Montserrat"
+    };
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const titleEl = document.getElementById('main-title');
+          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+          const subtitleEl = document.getElementById('subtitle');
+          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
+          const finalEl = document.getElementById('final-message');
+          if (finalEl) {
+            const msg = config.final_message || defaultConfig.final_message;
+            finalEl.innerHTML = msg.replace('you.', '<span class="italic">you</span>.');
+          }
+          document.documentElement.style.setProperty('--rose-gold', config.primary_color || defaultConfig.primary_color);
+          document.documentElement.style.setProperty('--blush-pink', config.secondary_color || defaultConfig.secondary_color);
+          document.documentElement.style.setProperty('--soft-gold', config.accent_color || defaultConfig.accent_color);
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (value) => window.elementSdk.setConfig({ background_color: value }) },
+            { get: () => config.secondary_color || defaultConfig.secondary_color, set: (value) => window.elementSdk.setConfig({ secondary_color: value }) },
+            { get: () => config.text_color || defaultConfig.text_color, set: (value) => window.elementSdk.setConfig({ text_color: value }) },
+            { get: () => config.primary_color || defaultConfig.primary_color, set: (value) => window.elementSdk.setConfig({ primary_color: value }) },
+            { get: () => config.accent_color || defaultConfig.accent_color, set: (value) => window.elementSdk.setConfig({ accent_color: value }) }
+          ],
+          borderables: [],
+          fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (value) => window.elementSdk.setConfig({ font_family: value }) },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["final_message", config.final_message || defaultConfig.final_message]
+        ])
+      });
+    }
+
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      const particleCount = window.innerWidth < 768 ? 25 : 50;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+        particle.style.width = (4 + Math.random() * 6) + 'px';
+        particle.style.height = particle.style.width;
+        container.appendChild(particle);
+      }
+    }
+    createParticles();
+
+    function createConfetti() {
+      const colors = ['#FFE4EC', '#B76E79', '#D4AF37', '#E6E6FA', '#FFF8F0', '#F472B6'];
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-20px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    function setupScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.2 });
+      document.querySelectorAll('.section, .timeline-item').forEach(el => observer.observe(el));
+    }
+
+    const beginBtn = document.getElementById('beginBtn');
+    if (beginBtn) {
+      beginBtn.addEventListener('click', () => {
+        const section1 = document.getElementById('section1');
+        const hiddenContent = document.getElementById('hiddenContent');
+        if (section1) {
+          section1.style.opacity = '0';
+          section1.style.transform = 'translateY(-50px)';
+          setTimeout(() => {
+            section1.style.display = 'none';
+            hiddenContent.classList.add('active');
+            setupScrollAnimations();
+            setTimeout(() => { document.getElementById('section2')?.classList.add('visible'); }, 100);
+          }, 500);
+        }
+      });
+    }
+
+    let noAttempted = false;
+    const noBtn = document.getElementById('noBtn');
+    const buttonContainer = document.getElementById('buttonContainer');
+    const niceTryMessage = document.getElementById('niceTryMessage');
+    function moveNoButton() {
+      if (!noAttempted && niceTryMessage) { noAttempted = true; niceTryMessage.classList.add('visible'); }
+      if (!buttonContainer || !noBtn) return;
+      const containerRect = buttonContainer.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = containerRect.width - btnRect.width - 40;
+      const maxY = 80;
+      const newX = (Math.random() - 0.5) * maxX;
+      const newY = (Math.random() - 0.5) * maxY;
+      noBtn.style.transform = `translate(${newX}px, ${newY}px)`;
+    }
+    if (noBtn) {
+      if (window.matchMedia('(hover: hover)').matches) noBtn.addEventListener('mouseenter', moveNoButton);
+      noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNoButton(); });
+      noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); }, { passive: false });
+    }
+
+    const yesBtn = document.getElementById('yesBtn');
+    const yesPopup = document.getElementById('yesPopup');
+    const closePopup = document.getElementById('closePopup');
+    if (yesBtn && yesPopup) {
+      yesBtn.addEventListener('click', () => { createConfetti(); yesPopup.classList.add('active'); });
+    }
+    if (closePopup && yesPopup) {
+      closePopup.addEventListener('click', () => yesPopup.classList.remove('active'));
+    }
+
+    const envelope = document.getElementById('envelope');
+    const letterContent = document.getElementById('letterContent');
+    if (envelope && letterContent) {
+      envelope.addEventListener('click', () => {
+        envelope.classList.toggle('opened');
+        letterContent.classList.toggle('revealed');
+      });
+    }
+  </script>
+</body>
+</html>
